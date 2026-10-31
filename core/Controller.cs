@@ -99,11 +99,13 @@ public sealed class Controller
     }
 
     private int pulses;
+    private bool? autoStart;  // pulse byte 5 bit 1: the cooler switches itself on when power returns
 
     /// Unsolicited status frame (5A A5 EF ...): live rpm without polling.
     private void OnPulse(byte[] f)
     {
         if (pulses++ == 0) Log.Write("first pulse: " + Convert.ToHexString(f));
+        if (f.Length > 5) autoStart = (f[5] & 2) != 0;
         if (f.Length > 11)
         {
             CurrentRpm = f[7] | f[8] << 8;
@@ -274,6 +276,9 @@ public sealed class Controller
                 lightDirty = true;
             }
 
+            // power coming back must not start it (laptop off); only the button does. The app reopens it itself
+            // when the PC is on. 02 = off, saved in the cooler's flash, so this runs once.
+            if (autoStart == true && await Dev.AckAsync(C.AutoStart, 2)) { autoStart = false; Log.Write("auto-start after power cut: off"); }
             if (DeviceOpen != true) return;  // powered off with the button: leave it alone
             if (S.SoftOff) { if (DeviceMode == 4 || TargetRpm != 0 || lightDirty) await OffAsync(); return; }
 
@@ -571,7 +576,7 @@ public sealed class Controller
             Log.Write("boot animation done");
             // temperature wave: TempWaveLoop takes over from the dark end; a lightDirty pass here would
             // reset it again right after its first breath
-            lightDirty = L.Mode != LightMode.TemperatureBreathe;
+            lightDirty = Locked || L.Mode != LightMode.TemperatureBreathe;  // locked during the animation (Windows boots to the lock screen): lights off still pending
             if (!lightDirty) return;
         }
         if (ReadFake() is not null)  // TempWaveLoop plays it
@@ -585,7 +590,7 @@ public sealed class Controller
         {
             if (!L.On || Locked)
             {
-                if (await Dev.AckAsync(C.RgbOnOff, 0)) lightDirty = false;
+                if (await Dev.AckAsync(C.RgbOnOff, 0)) { lightDirty = false; Log.Write("lights: off"); }
                 return;
             }
             await Dev.SendAsync(C.RgbOnOff, 1);

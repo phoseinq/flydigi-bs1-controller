@@ -13,7 +13,7 @@ public sealed class CoolerDevice
 {
     public static class Cmd
     {
-        public const byte IsOpen = 2, OpenDevice = 5, ManualGear = 8,
+        public const byte IsOpen = 2, OpenDevice = 5, ManualGear = 8, AutoStart = 12,
             SetSpeed = 33, Consult = 34, StartSmart = 35, EndSmart = 36, DeviceMode = 37,
             RgbIsOn = 69, RgbOnOff = 70, Pulse = 0xEF;
     }
