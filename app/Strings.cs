@@ -57,6 +57,7 @@ public static class Tx
         ["Call"] = ("تماس", "通话"),
         ["Night"] = ("شب", "夜间"),
         ["Battery"] = ("باتری", "电池"),
+        ["Locked"] = ("قفل", "锁屏"),
         ["Quiet mode"] = ("حالت آروم", "安静模式"),
         ["Slower fan and dimmer lights. Never under heavy load or above 70 °C: cooling always wins."] =
             ("فن آروم‌تر و نور کم‌تر. هیچ‌وقت زیر بار سنگین یا بالای ۷۰ درجه: خنک‌کردن همیشه اولویت داره.", "风扇更慢、灯光更暗。高负载或高于 70 °C 时不生效：散热始终优先。"),

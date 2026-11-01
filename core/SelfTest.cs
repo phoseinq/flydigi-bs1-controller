@@ -18,12 +18,14 @@ public static class SelfTest
             Check(call.Update(true, c0) && call.Update(false, c0.AddSeconds(29)) && !call.Update(false, c0.AddSeconds(31)), "calls: quiet at once, 30 s hold");
             {
                 var q = new Settings(); var noon = new TimeOnly(12, 0); var late = new TimeOnly(23, 30);
-                Signals Sig(bool mic = false, bool bat = false, bool dnd = false) => new(mic, bat, dnd, false);
+                Signals Sig(bool mic = false, bool bat = false, bool dnd = false, bool locked = false) => new(mic, bat, dnd, locked);
                 Check(Controller.QuietReasonFor(q, false, false, false, Sig(), noon) == null, "quiet: nothing going on");
                 Check(Controller.QuietReasonFor(q, false, true, true, Sig(), late) == "Call", "quiet: a call names itself first");
                 Check(Controller.QuietReasonFor(q, false, false, true, Sig(), noon) == "Media", "quiet: media");
                 Check(Controller.QuietReasonFor(q, false, false, false, Sig(dnd: true), noon) == "Do Not Disturb", "quiet: DND / presenting");
                 Check(Controller.QuietReasonFor(q, false, false, false, Sig(), late) == "Night", "quiet: night");
+                Check(Controller.QuietReasonFor(q, false, false, false, Sig(locked: true), late) == "Locked", "quiet: locked screen");
+                Check(Controller.QuietReasonFor(q, true, false, false, Sig(locked: true), late) == null, "quiet: heavy load beats a locked screen");
                 Check(Controller.QuietReasonFor(q, false, false, false, Sig(bat: true), noon) == "Battery", "quiet: battery");
                 Check(Controller.QuietReasonFor(q, false, false, false, null, late) == "Night", "quiet: night needs no OS signals");
                 Check(Controller.QuietReasonFor(q, true, true, true, Sig(true, true, true), late) == null, "quiet: heavy load beats every reason");

@@ -530,6 +530,7 @@ public sealed class Controller
         heavy || sensorsLost ? null
         : call ? "Call"
         : media ? "Media"
+        : sig?.Locked == true ? "Locked"  // nobody at the desk; QuietOffset still fades out above 60 C
         : s.QuietOnDnd && sig?.DoNotDisturb == true ? "Do Not Disturb"
         : s.QuietAtNight && Settings.InRange(now, s.NightFrom, s.NightTo) ? "Night"
         : s.QuietOnBattery && sig?.OnBattery == true ? "Battery"
