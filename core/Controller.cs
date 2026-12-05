@@ -70,9 +70,8 @@ public sealed class Controller
     public Controller(Platform platform)
     {
         this.platform = platform;
-        // every start (= every boot) undoes whatever the user fiddled with: Smart fan + the temperature wave
+        // Start in smart fan mode and apply the user's saved lighting after connecting.
         S.FanMode = FanMode.Smart;
-        S.Light = new Lighting();
         S.Save();
         platform.Ble.Address = S.Address;
         Dev = new CoolerDevice(platform.Ble);
