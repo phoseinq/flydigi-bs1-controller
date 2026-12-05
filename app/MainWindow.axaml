@@ -212,6 +212,12 @@
                 <StackPanel Grid.Column="1"><TextBlock Text="Lights off when locked" /><TextBlock Classes="desc" Text="Cooling goes on" /></StackPanel>
                 <ToggleSwitch Grid.Column="2" Name="LightsOffWhenLocked" OnContent="" OffContent="" />
               </Grid>
+              <Separator />
+              <Grid Classes="row" ColumnDefinitions="Auto,*,Auto">
+                <ic:SymbolIcon Symbol="ArrowReset" />
+                <StackPanel Grid.Column="1"><TextBlock Text="Temperature wave on each start" /><TextBlock Classes="desc" Text="Off keeps your own lights" /></StackPanel>
+                <ToggleSwitch Grid.Column="2" Name="ResetLightsOnStart" OnContent="" OffContent="" />
+              </Grid>
             </StackPanel>
           </Border>
 

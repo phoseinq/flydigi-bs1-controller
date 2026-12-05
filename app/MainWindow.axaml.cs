@@ -113,7 +113,7 @@ public partial class MainWindow : Window
             loading = false;
         };
         BackBtn.Click += (_, _) => ShowPage(Home);
-        foreach (var t in new[] { OffOnShutdown, QuietWhenMedia, QuietOnCalls, QuietOnDnd, QuietOnBattery, QuietAtNight, LightsOffWhenLocked, AutoConnect })
+        foreach (var t in new[] { OffOnShutdown, QuietWhenMedia, QuietOnCalls, QuietOnDnd, QuietOnBattery, QuietAtNight, LightsOffWhenLocked, ResetLightsOnStart, AutoConnect })
             t.IsCheckedChanged += (_, _) => Behaviour();
         foreach (var box in new[] { NightFrom, NightTo }) box.LostFocus += (_, _) => Behaviour();
         OnStartup.SelectionChanged += (_, _) => Behaviour();
@@ -154,6 +154,7 @@ public partial class MainWindow : Window
         QuietOnBattery.IsChecked = S.QuietOnBattery;
         QuietAtNight.IsChecked = S.QuietAtNight;
         LightsOffWhenLocked.IsChecked = S.LightsOffWhenLocked;
+        ResetLightsOnStart.IsChecked = S.ResetLightsOnStart;
         NightFrom.Text = S.NightFrom;
         NightTo.Text = S.NightTo;
         NightHours.IsVisible = S.QuietAtNight;
@@ -349,6 +350,7 @@ public partial class MainWindow : Window
         S.QuietOnBattery = QuietOnBattery.IsChecked == true;
         S.QuietAtNight = QuietAtNight.IsChecked == true;
         S.LightsOffWhenLocked = LightsOffWhenLocked.IsChecked == true;
+        S.ResetLightsOnStart = ResetLightsOnStart.IsChecked == true;
         NightHours.IsVisible = S.QuietAtNight;
         // keep a typed time only if it reads as one ("7:30", "23:00"); show it back normalized
         if (TimeOnly.TryParse(NightFrom.Text, out var f)) S.NightFrom = f.ToString("HH:mm");

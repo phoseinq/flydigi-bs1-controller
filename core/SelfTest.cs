@@ -96,6 +96,13 @@ public static class SelfTest
             Check(boot[66 + 12] == 0xFF && boot[6 + 12] < 0x80 && boot[36 + 15] == 0xFF && boot[6 + 18] == 0xFF && boot[4] == 7, "boot: zone 3 stays, next lands at 2, then 1; slower");
             Check(boot[6 + 24] == 0 && boot[66 + 27] == 0 && boot[6 + 21] == 0xFF, "boot: glow, then 2 dark slots for the handover");
             Check(new Lighting().Mode == LightMode.TemperatureBreathe && new Lighting().Brightness == 22, "defaults = temperature wave");
+            {
+                var reset = new Settings { FanMode = FanMode.Fixed, Light = new Lighting { Mode = LightMode.Static } };
+                var keep = new Settings { FanMode = FanMode.Fixed, ResetLightsOnStart = false, Light = new Lighting { Mode = LightMode.Static } };
+                reset.ResetForStart(); keep.ResetForStart();
+                Check(new Settings().ResetLightsOnStart && reset.FanMode == FanMode.Smart && keep.FanMode == FanMode.Smart
+                      && reset.Light.Mode == LightMode.TemperatureBreathe && keep.Light.Mode == LightMode.Static, "start: Smart fan; lights reset unless kept");
+            }
             var s = new Settings();
             Check(s.CurveRpm(0) == 1300 && s.CurveRpm(55) == 1550 && s.CurveRpm(95) == 3000, "curve");
             // WCH ISP (wchisp's encoding): identify is cmd, len 0x12, ids, magic; key from this cooler's UID

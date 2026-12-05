@@ -35,6 +35,15 @@ public class Settings
     public bool QuietOnBattery { get; set; } = true;
     public bool QuietOnDnd { get; set; } = true;       // Do Not Disturb or presentation mode
     public bool LightsOffWhenLocked { get; set; } = true;
+    /// Each start (= each boot) puts the lights back on the temperature wave; off keeps the user's own lighting.
+    public bool ResetLightsOnStart { get; set; } = true;
+
+    /// What every start undoes: Smart fan, and the lights unless the user keeps them.
+    public void ResetForStart()
+    {
+        FanMode = FanMode.Smart;
+        if (ResetLightsOnStart) Light = new Lighting();
+    }
 
     /// Is `now` inside from..to (local clock, "HH:mm"); the range may cross midnight.
     public static bool InRange(TimeOnly now, string from, string to)
