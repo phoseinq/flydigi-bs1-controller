@@ -74,6 +74,8 @@ public static class Tx
         ["to"] = ("تا", "到"),
         ["Lights off when locked"] = ("خاموشی نور موقع قفل صفحه", "锁屏时关闭灯光"),
         ["Cooling goes on"] = ("خنک‌کردن ادامه داره", "散热继续工作"),
+        ["Temperature wave on each start"] = ("موج دمایی با هر بار اجرا", "每次启动恢复温度波浪"),
+        ["Off keeps your own lights"] = ("خاموش باشه، نور خودت می‌مونه", "关闭则保留你的灯光"),
         // settings
         ["Startup & behavior"] = ("شروع و رفتار", "启动与行为"),
         ["Start with Windows"] = ("اجرا با ویندوز", "随 Windows 启动"),

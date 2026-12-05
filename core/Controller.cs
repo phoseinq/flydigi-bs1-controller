@@ -70,8 +70,7 @@ public sealed class Controller
     public Controller(Platform platform)
     {
         this.platform = platform;
-        // Start in smart fan mode and apply the user's saved lighting after connecting.
-        S.FanMode = FanMode.Smart;
+        S.ResetForStart();
         S.Save();
         platform.Ble.Address = S.Address;
         Dev = new CoolerDevice(platform.Ble);
